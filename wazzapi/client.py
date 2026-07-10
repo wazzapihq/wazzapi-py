@@ -7,7 +7,16 @@ import httpx
 from pydantic import BaseModel, TypeAdapter
 
 from .errors import WazzapiAPIError
-from .resources import ContactsResource, DevicesResource, GroupsResource, MessagesResource, TemplatesResource
+from .resources import (
+    CampaignsResource,
+    ContactsResource,
+    ConversationsResource,
+    DevicesResource,
+    GroupsResource,
+    MessagesResource,
+    TemplatesResource,
+    WebhookSubscriptionsResource,
+)
 
 DEFAULT_BASE_URL = "https://api.wazzapi.com"
 
@@ -38,11 +47,14 @@ class WazzapiClient:
             transport=transport,
         )
 
+        self.campaigns = CampaignsResource(self)
         self.contacts = ContactsResource(self)
+        self.conversations = ConversationsResource(self)
         self.devices = DevicesResource(self)
         self.groups = GroupsResource(self)
         self.messages = MessagesResource(self)
         self.templates = TemplatesResource(self)
+        self.webhook_subscriptions = WebhookSubscriptionsResource(self)
 
     @staticmethod
     def _build_headers(

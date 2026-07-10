@@ -36,5 +36,64 @@ class DevicesResource(BaseResource):
             response_model=models.DeviceResponse,
         )
 
+    def link(self, payload: dict) -> dict:
+        return self._client._request(
+            "POST",
+            "/api/v1/devices",
+            json_body=payload,
+            response_model=dict,
+        )
+
+    def get_qr(self, device_id: str) -> dict:
+        return self._client._request(
+            "GET",
+            f"/api/v1/devices/{device_id}/qr",
+            response_model=dict,
+        )
+
+    def get_status(self, device_id: str) -> dict:
+        return self._client._request(
+            "GET",
+            f"/api/v1/devices/{device_id}/status",
+            response_model=dict,
+        )
+
+    def disconnect(self, device_id: str) -> dict:
+        return self._client._request(
+            "POST",
+            f"/api/v1/devices/{device_id}/disconnect",
+            response_model=dict,
+        )
+
+    def reconnect(self, device_id: str) -> dict:
+        return self._client._request(
+            "POST",
+            f"/api/v1/devices/{device_id}/reconnect",
+            response_model=dict,
+        )
+
+    def get_proxy(self, device_id: str) -> dict:
+        return self._client._request(
+            "GET",
+            f"/api/v1/devices/{device_id}/proxy",
+            response_model=dict,
+        )
+
+    def update_proxy(self, device_id: str, payload: dict) -> dict:
+        return self._client._request(
+            "PATCH",
+            f"/api/v1/devices/{device_id}/proxy",
+            json_body=payload,
+            response_model=dict,
+        )
+
+    def test_proxy(self, payload: dict) -> dict:
+        return self._client._request(
+            "POST",
+            "/api/v1/devices/proxy/test",
+            json_body=payload,
+            response_model=dict,
+        )
+
 
 __all__ = ["DevicesResource"]
