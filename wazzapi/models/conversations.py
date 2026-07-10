@@ -43,6 +43,10 @@ class ConversationMessageItem(WazzapiModel):
     status: str
     message_type: str
     phone_number: str
+    media_type: str | None = None
+    media_url: str | None = None
+    media_filename: str | None = None
+    media_mimetype: str | None = None
     whatsapp_message_id: str | None = None
     created_at: datetime
     sent_at: datetime | None = None
@@ -58,7 +62,14 @@ class ConversationMessageListResponse(WazzapiModel):
 
 
 class ConversationReplyRequest(WazzapiModel):
-    content: str
+    content: str | None = None
+    caption: str | None = None
+    message_type: str = "text"
+    media_url: str | None = None
+    media_base64: str | None = None
+    media_type: str | None = None
+    filename: str | None = None
+    mimetype: str | None = None
     whatsapp_account_id: str | None = None
 
 
@@ -67,6 +78,7 @@ class ConversationReplyResponse(WazzapiModel):
     message_id: str
     conversation_id: str
     status: str
+    message_type: str = "text"
 
 
 __all__ = [
