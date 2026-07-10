@@ -136,6 +136,9 @@ class SendMessageRequest(WazzapiModel):
     message_type: str = "text"
     media_type: str | None = None
     media_url: str | None = None
+    media_base64: str | None = None
+    filename: str | None = None
+    mimetype: str | None = None
     caption: str | None = None
     latitude: float | None = None
     longitude: float | None = None

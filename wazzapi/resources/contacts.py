@@ -218,5 +218,41 @@ class ContactsResource(BaseResource):
         self._client._request("DELETE", f"/api/v1/contacts/{contact_id}")
         return None
 
+    def get_profile_picture(
+        self,
+        contact_id: str,
+        *,
+        whatsapp_account_id: str | None = None,
+        preview: bool | None = None,
+    ) -> models.ContactProfilePictureResponse:
+        return self._client._request(
+            "GET",
+            f"/api/v1/contacts/{contact_id}/profile-picture",
+            params={
+                "whatsapp_account_id": whatsapp_account_id,
+                "preview": preview,
+            },
+            response_model=models.ContactProfilePictureResponse,
+        )
+
+    def get_profile_picture_image(
+        self,
+        contact_id: str,
+        *,
+        whatsapp_account_id: str | None = None,
+        preview: bool | None = None,
+        proxy: bool | None = None,
+    ) -> models.ContactProfilePictureImageResult:
+        return self._client._request_bytes(
+            "GET",
+            f"/api/v1/contacts/{contact_id}/profile-picture/image",
+            params={
+                "whatsapp_account_id": whatsapp_account_id,
+                "preview": preview,
+                "proxy": proxy,
+            },
+            response_model=models.ContactProfilePictureImageResult,
+        )
+
 
 __all__ = ["ContactsResource"]

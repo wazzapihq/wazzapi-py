@@ -173,6 +173,27 @@ class ContactUpdateRequest(WazzapiModel):
     is_opted_out: bool | None = None
 
 
+class ContactProfilePictureResponse(WazzapiModel):
+    """Ephemeral WhatsApp profile picture metadata for a contact."""
+
+    contact_id: str
+    phone_number: str
+    url: str
+    picture_id: str | None = None
+    picture_type: str | None = None
+    preview: bool
+    whatsapp_account_id: str
+    cached: bool = False
+
+
+class ContactProfilePictureImageResult(WazzapiModel):
+    """Raw image bytes returned by the profile-picture image endpoint."""
+
+    content: bytes
+    content_type: str | None = None
+    final_url: str | None = None
+
+
 class RemoveFromGroupRequest(WazzapiModel):
     contact_ids: list[str]
 
@@ -193,6 +214,8 @@ __all__ = [
     "ContactGroupUpdateRequest",
     "ContactItem",
     "ContactListResponse",
+    "ContactProfilePictureImageResult",
+    "ContactProfilePictureResponse",
     "ContactResponse",
     "ContactSyncHistoryItem",
     "ContactSyncHistoryResponse",

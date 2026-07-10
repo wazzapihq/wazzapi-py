@@ -213,3 +213,70 @@ def test_sync_status_returns_typed_list() -> None:
     assert len(result) == 1
     assert isinstance(result[0], models.ContactSyncStatusResponse)
     assert result[0].account_id == "wa_123"
+
+
+def test_get_profile_picture_returns_metadata() -> None:
+    seen: dict[str, object] = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["method"] = request.method
+        seen["path"] = request.url.path
+        seen["query"] = dict(request.url.params)
+        return httpx.Response(
+            200,
+            json={
+                "contact_id": "contact_1",
+                "phone_number": "+6281234567890",
+                "url": "https://cdn.example.com/pic.jpg",
+                "picture_id": "pic_1",
+                "picture_type": "image",
+                "preview": True,
+                "whatsapp_account_id": "wa_1",
+                "cached": False,
+            },
+        )
+
+    transport = httpx.MockTransport(handler)
+    with WazzapiClient(base_url="https://api.example.com", transport=transport) as client:
+        result = client.contacts.get_profile_picture(
+            "contact_1",
+            whatsapp_account_id="wa_1",
+            preview=True,
+        )
+
+    assert seen["method"] == "GET"
+    assert seen["path"] == "/api/v1/contacts/contact_1/profile-picture"
+    assert seen["query"] == {"whatsapp_account_id": "wa_1", "preview": "true"}
+    assert isinstance(result, models.ContactProfilePictureResponse)
+    assert result.url == "https://cdn.example.com/pic.jpg"
+    assert result.preview is True
+
+
+def test_get_profile_picture_image_returns_bytes() -> None:
+    seen: dict[str, object] = {}
+    image_bytes = b"\xff\xd8\xff\xe0fake-jpeg"
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["method"] = request.method
+        seen["path"] = request.url.path
+        seen["query"] = dict(request.url.params)
+        return httpx.Response(
+            200,
+            content=image_bytes,
+            headers={"content-type": "image/jpeg"},
+        )
+
+    transport = httpx.MockTransport(handler)
+    with WazzapiClient(base_url="https://api.example.com", transport=transport) as client:
+        result = client.contacts.get_profile_picture_image(
+            "contact_1",
+            proxy=True,
+            preview=False,
+        )
+
+    assert seen["method"] == "GET"
+    assert seen["path"] == "/api/v1/contacts/contact_1/profile-picture/image"
+    assert seen["query"] == {"proxy": "true", "preview": "false"}
+    assert isinstance(result, models.ContactProfilePictureImageResult)
+    assert result.content == image_bytes
+    assert result.content_type == "image/jpeg"

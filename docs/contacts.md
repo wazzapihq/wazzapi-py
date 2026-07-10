@@ -77,6 +77,29 @@ with WazzapiClient(api_key="your-api-key") as client:
 print(result.deleted)
 ```
 
+## Profile pictures
+
+Fetch ephemeral WhatsApp profile picture metadata or image bytes for a contact.
+
+```python
+from wazzapi import WazzapiClient
+
+with WazzapiClient(api_key="your-api-key") as client:
+    meta = client.contacts.get_profile_picture(
+        "contact-id",
+        preview=True,
+    )
+    print(meta.url, meta.picture_id)
+
+    # Stream image bytes through WazzAPI (proxy=True) instead of following a redirect.
+    image = client.contacts.get_profile_picture_image(
+        "contact-id",
+        preview=True,
+        proxy=True,
+    )
+    print(image.content_type, len(image.content))
+```
+
 ## Contact groups
 
 ### List groups

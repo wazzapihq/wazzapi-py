@@ -1,6 +1,6 @@
 [project]
 name = "wazzapi"
-version = "0.3.0"
+version = "0.4.0"
 description = "Typed Python SDK for WazzAPI"
 readme = { file = "README.md", content-type = "text/markdown" }
 requires-python = ">=3.10"
@@ -19,7 +19,7 @@ classifiers = [
   "Typing :: Typed",
 ]
 dependencies = [
-  "cryptography>=44.0,<45.0",
+  "cryptography>=46.0,<50.0",
   "httpx>=0.28,<1.0",
   "pydantic>=2.11,<3.0",
 ]
@@ -30,8 +30,8 @@ Homepage = "https://github.com/wazzapihq/wazzapi-py"
 
 [dependency-groups]
 dev = [
-  "pytest>=8.3,<9.0",
-  "pytest-asyncio>=0.25,<1.0",
+  "pytest>=9.0,<10.0",
+  "pytest-asyncio>=1.0,<2.0",
   "twine>=6.1,<7.0",
 ]
 

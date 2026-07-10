@@ -107,6 +107,37 @@ class WazzapiClient:
         payload = response.json()
         return TypeAdapter(response_model).validate_python(payload)
 
+    def _request_bytes(
+        self,
+        method: str,
+        path: str,
+        *,
+        params: Mapping[str, Any] | None = None,
+        response_model: Any | None = None,
+    ) -> Any:
+        """Issue a request and return binary content (follows redirects)."""
+
+        response = self._client.request(
+            method,
+            path,
+            params=self._filter_none(params),
+            follow_redirects=True,
+        )
+
+        if response.status_code >= 400:
+            raise WazzapiAPIError.from_response(response)
+
+        payload = {
+            "content": response.content,
+            "content_type": response.headers.get("content-type"),
+            "final_url": str(response.url) if response.url else None,
+        }
+
+        if response_model is None:
+            return payload
+
+        return TypeAdapter(response_model).validate_python(payload)
+
     @staticmethod
     def _filter_none(data: Mapping[str, Any] | None) -> dict[str, Any] | None:
         if data is None:

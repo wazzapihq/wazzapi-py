@@ -62,6 +62,28 @@ with WazzapiClient(api_key="your-api-key") as client:
             media_url="https://example.com/voice.ogg",
         )
     )
+
+    # Inline base64 media (takes precedence over media_url when both are set)
+    client.messages.send_image(
+        SendMessageRequest(
+            phone_number="+6281234567890",
+            whatsapp_account_id="your-whatsapp-account-id",
+            media_base64="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA...",
+            caption="Inline image",
+        )
+    )
+
+    # Document from raw base64 requires filename or mimetype
+    client.messages.send_document(
+        SendMessageRequest(
+            phone_number="+6281234567890",
+            whatsapp_account_id="your-whatsapp-account-id",
+            media_base64="JVBERi0xLjQKJcfs...",
+            filename="invoice.pdf",
+            mimetype="application/pdf",
+            caption="April invoice",
+        )
+    )
 ```
 
 ## Send a location
