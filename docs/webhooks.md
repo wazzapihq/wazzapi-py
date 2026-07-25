@@ -43,6 +43,8 @@ WazzAPI sends these headers with every webhook:
 
 ## Working with message webhooks
 
+Message events include Inbox-parity fields: `content`, `conversation_id`, media fields, and a nested `message` object (same shape as realtime inbox `message.created`).
+
 ```python
 from wazzapi import WebhookHandler
 from wazzapi.models import PublicMessageWebhook
@@ -52,6 +54,9 @@ webhook = handler.verify_and_parse(raw_body, request.headers)
 
 if isinstance(webhook, PublicMessageWebhook):
     print(webhook.data.phone_number)
+    print(webhook.data.content)
+    print(webhook.data.conversation_id)
+    print(webhook.data.message)  # full Inbox-shaped dict when present
     print(webhook.data.status)
     print(webhook.data.message_type)
 ```

@@ -24,6 +24,25 @@ class PublicWebhookMessageData(WazzapiModel):
     status: str
     direction: str
     message_type: str
+    content: str | None = None
+    conversation_id: str | None = None
+    media_type: str | None = None
+    media_url: str | None = None
+    media_filename: str | None = None
+    media_mimetype: str | None = None
+    payload: dict | None = None
+    sender_name: str | None = None
+    source: str | None = None
+    chat_type: str | None = None
+    group_jid: str | None = None
+    group_name: str | None = None
+    reply_to_message_id: str | None = None
+    reply_to_whatsapp_id: str | None = None
+    quote_preview: str | None = None
+    quote_message_type: str | None = None
+    quote_sender_label: str | None = None
+    created_at: datetime | None = None
+    message: dict | None = None
     failure_reason: str | None = None
     reason: str | None = None
     sent_at: datetime | None = None
