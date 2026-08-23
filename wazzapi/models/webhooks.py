@@ -12,7 +12,11 @@ MessageWebhookEvent = Literal[
     "message.read",
     "message.failed",
 ]
-DeviceWebhookEvent = Literal["device.connected", "device.disconnected"]
+DeviceWebhookEvent = Literal[
+    "device.connected",
+    "device.disconnected",
+    "device.connection_failed",
+]
 WebhookEvent = MessageWebhookEvent | DeviceWebhookEvent
 
 
@@ -80,6 +84,10 @@ class PublicMessageWebhook(WazzapiModel):
     organization_id: str
     webhook_id: str
     data: PublicWebhookMessageData
+    schema_version: int | None = None
+    event_id: str | None = None
+    sequence: int | None = None
+    pull_subscription_id: str | None = None
 
 
 class PublicDeviceWebhook(WazzapiModel):
@@ -89,6 +97,10 @@ class PublicDeviceWebhook(WazzapiModel):
     organization_id: str
     webhook_id: str
     data: PublicWebhookDeviceData
+    schema_version: int | None = None
+    event_id: str | None = None
+    sequence: int | None = None
+    pull_subscription_id: str | None = None
 
 
 WebhookPayload = PublicMessageWebhook | PublicDeviceWebhook

@@ -40,6 +40,9 @@ WazzAPI sends these headers with every webhook:
 
 - `device.connected` — WhatsApp device connected
 - `device.disconnected` — WhatsApp device disconnected
+- `device.connection_failed` — WhatsApp device failed to connect
+
+Payloads include additive `schema_version` and a stable canonical `event_id`. `id` remains the delivery identifier.
 
 ## Working with message webhooks
 

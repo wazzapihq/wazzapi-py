@@ -1,6 +1,13 @@
 from . import models
 from .client import WazzapiClient
-from .errors import WazzapiAPIError, WazzapiError, WazzapiMediaError
+from .errors import (
+    WazzapiAPIError,
+    WazzapiCursorExpiredError,
+    WazzapiError,
+    WazzapiMediaError,
+    WazzapiPollerConflictError,
+)
+from .pull import OffsetStore, PullSubscriptionConsumer
 from .media import MediaDownloadResult, download_media
 from .models import *
 from .webhooks import (
@@ -16,7 +23,7 @@ from .webhooks import (
     verify_webhook_signature,
 )
 
-__version__ = "0.5.2"
+__version__ = "0.6.0"
 
 __all__ = [
     "EVENT_HEADER",
@@ -27,10 +34,14 @@ __all__ = [
     "generate_webhook_signature",
     "parse_webhook",
     "MediaDownloadResult",
+    "OffsetStore",
+    "PullSubscriptionConsumer",
     "WazzapiAPIError",
     "WazzapiClient",
+    "WazzapiCursorExpiredError",
     "WazzapiError",
     "WazzapiMediaError",
+    "WazzapiPollerConflictError",
     "WazzapiWebhookError",
     "WazzapiWebhookParseError",
     "WazzapiWebhookVerificationError",

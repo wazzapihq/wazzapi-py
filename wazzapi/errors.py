@@ -60,5 +60,13 @@ class WazzapiAPIError(WazzapiError):
         )
 
 
+class WazzapiCursorExpiredError(WazzapiAPIError):
+    """Raised when a Pull offset is older than the retained backlog."""
+
+
+class WazzapiPollerConflictError(WazzapiAPIError):
+    """Raised when another poller holds the active Pull lease."""
+
+
 class WazzapiMediaError(WazzapiError):
     """Raised when media download or decryption fails."""

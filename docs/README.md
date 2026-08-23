@@ -10,6 +10,7 @@ Official Python SDK for the [WazzAPI](https://wazzapi.com) platform.
 - Manage contacts and contact groups
 - Create and preview message templates
 - Verify and parse incoming webhooks
+- Consume events over Pull long polling with a durable offset store
 - Work with fully typed request and response models
 
 ## Requirements

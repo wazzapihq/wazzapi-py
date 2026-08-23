@@ -14,6 +14,7 @@ from .resources import (
     DevicesResource,
     GroupsResource,
     MessagesResource,
+    PullSubscriptionsResource,
     TemplatesResource,
     WebhookSubscriptionsResource,
 )
@@ -55,6 +56,7 @@ class WazzapiClient:
         self.messages = MessagesResource(self)
         self.templates = TemplatesResource(self)
         self.webhook_subscriptions = WebhookSubscriptionsResource(self)
+        self.pull_subscriptions = PullSubscriptionsResource(self)
 
     @staticmethod
     def _build_headers(
@@ -99,12 +101,17 @@ class WazzapiClient:
         params: Mapping[str, Any] | None = None,
         json_body: BaseModel | Mapping[str, Any] | None = None,
         response_model: Any | None = None,
+        headers: Mapping[str, str] | None = None,
+        timeout: float | None = None,
     ) -> Any:
+        request_headers = dict(headers) if headers else None
         response = self._client.request(
             method,
             path,
             params=self._filter_none(params),
             json=self._normalize_body(json_body),
+            headers=request_headers,
+            timeout=timeout,
         )
 
         if response.status_code >= 400:

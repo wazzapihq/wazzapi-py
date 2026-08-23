@@ -11,6 +11,7 @@ Use it to send messages, inspect WhatsApp devices, manage contacts and templates
 - list, create, update, and delete contacts
 - manage message templates and preview rendered content
 - verify and parse incoming WazzAPI webhooks
+- consume events over Pull long polling with a durable offset store
 - work with typed request and response models
 
 ## Requirements
