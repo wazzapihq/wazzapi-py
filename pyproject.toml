@@ -19,7 +19,7 @@ classifiers = [
   "Typing :: Typed",
 ]
 dependencies = [
-  "cryptography>=46.0,<50.0",
+  "cryptography>=46.0,<51.0",
   "httpx>=0.28,<1.0",
   "pydantic>=2.11,<3.0",
 ]
@@ -32,7 +32,7 @@ Homepage = "https://github.com/wazzapihq/wazzapi-py"
 dev = [
   "pytest>=9.0,<10.0",
   "pytest-asyncio>=1.0,<2.0",
-  "twine>=6.1,<7.0",
+  "twine>=6.1,<8.0",
 ]
 
 [build-system]
