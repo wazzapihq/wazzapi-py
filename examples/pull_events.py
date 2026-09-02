@@ -33,7 +33,16 @@ if __name__ == "__main__":
     store = FileOffsetStore(Path(".pull-offset"))
     with WazzapiClient(api_key="org-management-key") as client:
         created = client.pull_subscriptions.create(
-            ["message.received", "device.connection_failed"],
+            [
+                "message.received",
+                "message.sent",
+                "message.delivered",
+                "message.read",
+                "message.failed",
+                "device.connected",
+                "device.disconnected",
+                "device.connection_failed",
+            ],
             description="private CRM consumer",
         )
         token = created.token  # visible once; store this securely
