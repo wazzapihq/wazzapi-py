@@ -36,6 +36,8 @@ except WazzapiMediaError as exc:
 WazzapiError
 ├── WazzapiAPIError
 ├── WazzapiMediaError
+├── WazzapiPollerConflictError
+├── WazzapiCursorExpiredError
 ├── WazzapiWebhookError
 │   ├── WazzapiWebhookVerificationError
 │   └── WazzapiWebhookParseError

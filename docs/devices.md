@@ -45,3 +45,12 @@ print(device.status)
 print(device.timezone)
 print(device.last_connected_at)
 ```
+
+## Pair with a phone code
+
+Request a WhatsApp linking code instead of a QR. The API stores digits only (`628…`); WhatsApp on the phone still asks for `+62…`.
+
+```python
+pairing = client.devices.pair_phone("device-id", "6281234567890")
+print(pairing["linking_code"])
+```
