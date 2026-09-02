@@ -51,6 +51,14 @@ class DevicesResource(BaseResource):
             response_model=dict,
         )
 
+    def pair_phone(self, device_id: str, phone: str) -> dict:
+        return self._client._request(
+            "POST",
+            f"/api/v1/devices/{device_id}/pair-phone",
+            json_body={"phone": phone},
+            response_model=dict,
+        )
+
     def get_status(self, device_id: str) -> dict:
         return self._client._request(
             "GET",
