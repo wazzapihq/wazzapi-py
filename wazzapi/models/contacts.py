@@ -42,7 +42,7 @@ class CSVImportResponse(WazzapiModel):
     success: bool
     imported: int
     updated: int
-    errors: list[str] = Field(default_factory=list)
+    errors: list[dict[str, Any]] = Field(default_factory=list)
     rows_processed: int
 
 
@@ -82,7 +82,7 @@ class ContactItem(WazzapiModel):
     whatsapp_name: str | None = None
     profile_picture_url: str | None = None
     source: str
-    source_details: dict[str, Any] | None = None
+    source_details: str | None = None
     is_opted_out: bool
     tags: list[str] = Field(default_factory=list)
     last_message_at: datetime | None = None
@@ -118,7 +118,7 @@ class ContactResponse(WazzapiModel):
     profile_picture_url: str | None = None
     custom_fields: dict[str, Any] | None = None
     source: str
-    source_details: dict[str, Any] | None = None
+    source_details: str | None = None
     is_opted_out: bool
     opted_out_at: datetime | None = None
     tags: list[str] = Field(default_factory=list)

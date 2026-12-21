@@ -71,7 +71,7 @@ class WebhookEventListResponse(WazzapiModel):
 class PingWebhookResponse(WazzapiModel):
     success: bool
     status_code: int | None = None
-    response_time_ms: int | None = None
+    response_time_ms: float | None = None
     error: str | None = None
 
 
