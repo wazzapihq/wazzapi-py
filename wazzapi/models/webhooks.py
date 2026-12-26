@@ -12,12 +12,13 @@ MessageWebhookEvent = Literal[
     "message.read",
     "message.failed",
 ]
+ReactionWebhookEvent = Literal["message.reaction"]
 DeviceWebhookEvent = Literal[
     "device.connected",
     "device.disconnected",
     "device.connection_failed",
 ]
-WebhookEvent = MessageWebhookEvent | DeviceWebhookEvent
+WebhookEvent = MessageWebhookEvent | ReactionWebhookEvent | DeviceWebhookEvent
 
 
 class PublicWebhookMessageData(WazzapiModel):
@@ -58,6 +59,28 @@ class PublicWebhookMessageData(WazzapiModel):
     batch_id: str | None = None
 
 
+class PublicWebhookReactionData(WazzapiModel):
+    device_id: str
+    whatsapp_account_id: str
+    account_name: str | None = None
+    conversation_id: str | None = None
+    chat_jid: str | None = None
+    chat_type: str | None = None
+    group_jid: str | None = None
+    sender: str
+    phone_number: str | None = None
+    sender_lid: str | None = None
+    phone_resolved: bool | None = None
+    sender_name: str | None = None
+    target_message_id: str | None = None
+    target_whatsapp_message_id: str | None = None
+    target_direction: str | None = None
+    reaction_message_id: str | None = None
+    emoji: str
+    action: Literal["added", "removed"]
+    timestamp: datetime
+
+
 class PublicWebhookDeviceData(WazzapiModel):
     message_id: str
     whatsapp_message_id: str | None = None
@@ -90,6 +113,19 @@ class PublicMessageWebhook(WazzapiModel):
     pull_subscription_id: str | None = None
 
 
+class PublicReactionWebhook(WazzapiModel):
+    id: str
+    event_type: ReactionWebhookEvent
+    timestamp: datetime
+    organization_id: str
+    webhook_id: str
+    data: PublicWebhookReactionData
+    schema_version: int | None = None
+    event_id: str | None = None
+    sequence: int | None = None
+    pull_subscription_id: str | None = None
+
+
 class PublicDeviceWebhook(WazzapiModel):
     id: str
     event_type: DeviceWebhookEvent
@@ -103,7 +139,7 @@ class PublicDeviceWebhook(WazzapiModel):
     pull_subscription_id: str | None = None
 
 
-WebhookPayload = PublicMessageWebhook | PublicDeviceWebhook
+WebhookPayload = PublicMessageWebhook | PublicReactionWebhook | PublicDeviceWebhook
 
 
 __all__ = [
@@ -111,8 +147,11 @@ __all__ = [
     "MessageWebhookEvent",
     "PublicDeviceWebhook",
     "PublicMessageWebhook",
+    "PublicReactionWebhook",
     "PublicWebhookDeviceData",
     "PublicWebhookMessageData",
+    "PublicWebhookReactionData",
+    "ReactionWebhookEvent",
     "WebhookEvent",
     "WebhookPayload",
 ]

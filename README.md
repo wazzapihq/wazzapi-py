@@ -166,7 +166,7 @@ WazzAPI webhook headers:
 
 Supported webhook event families:
 
-- message events: `message.received`, `message.sent`, `message.delivered`, `message.read`, `message.failed`
+- message events: `message.received`, `message.sent`, `message.delivered`, `message.read`, `message.failed`, `message.reaction`
 - device events: `device.connected`, `device.disconnected`
 
 ## Examples

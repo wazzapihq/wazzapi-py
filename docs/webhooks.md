@@ -35,6 +35,7 @@ WazzAPI sends these headers with every webhook:
 - `message.delivered` — outbound message delivered
 - `message.read` — outbound message read by recipient
 - `message.failed` — outbound message failed
+- `message.reaction` — contact added, changed, or removed an emoji reaction
 
 ### Device events
 
@@ -62,6 +63,22 @@ if isinstance(webhook, PublicMessageWebhook):
     print(webhook.data.message)  # full Inbox-shaped dict when present
     print(webhook.data.status)
     print(webhook.data.message_type)
+```
+
+## Working with reaction webhooks
+
+```python
+from wazzapi import WebhookHandler
+from wazzapi.models import PublicReactionWebhook
+
+handler = WebhookHandler("your-webhook-secret")
+webhook = handler.verify_and_parse(raw_body, request.headers)
+
+if isinstance(webhook, PublicReactionWebhook):
+    print(webhook.data.sender)
+    print(webhook.data.emoji)
+    print(webhook.data.action)  # "added" or "removed"
+    print(webhook.data.target_whatsapp_message_id)
 ```
 
 ## Working with device webhooks
