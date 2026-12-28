@@ -10,7 +10,7 @@ from wazzapi import (
 
 
 def main() -> None:
-    assert __version__ == "0.7.1"
+    assert __version__ == "0.8.0"
 
     client = WazzapiClient(api_key="smoke-test-token")
     try:

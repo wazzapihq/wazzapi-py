@@ -23,7 +23,7 @@ from .webhooks import (
     verify_webhook_signature,
 )
 
-__version__ = "0.7.1"
+__version__ = "0.8.0"
 
 __all__ = [
     "EVENT_HEADER",
