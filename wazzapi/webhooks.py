@@ -6,7 +6,12 @@ import json
 from collections.abc import Mapping
 from typing import Any
 
-from .models.webhooks import PublicDeviceWebhook, PublicMessageWebhook, WebhookPayload
+from .models.webhooks import (
+    PublicDeviceWebhook,
+    PublicMessageWebhook,
+    PublicReactionWebhook,
+    WebhookPayload,
+)
 
 SIGNATURE_HEADER = "X-Wazzapi-Signature"
 EVENT_HEADER = "X-Wazzapi-Event"
@@ -82,6 +87,8 @@ class WebhookHandler:
         if not isinstance(event_type, str):
             raise WazzapiWebhookParseError("Webhook payload is missing event_type")
 
+        if event_type == "message.reaction":
+            return PublicReactionWebhook.model_validate(raw_payload)
         if event_type.startswith("message."):
             return PublicMessageWebhook.model_validate(raw_payload)
         if event_type.startswith("device."):

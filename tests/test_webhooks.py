@@ -5,7 +5,7 @@ import json
 import pytest
 
 from wazzapi import WebhookHandler, parse_webhook
-from wazzapi.models import PublicDeviceWebhook, PublicMessageWebhook
+from wazzapi.models import PublicDeviceWebhook, PublicMessageWebhook, PublicReactionWebhook
 from wazzapi.webhooks import (
     EVENT_HEADER,
     EVENT_ID_HEADER,
@@ -98,6 +98,50 @@ def test_handler_verifies_and_parses_message_webhook() -> None:
     assert isinstance(parsed, PublicMessageWebhook)
     assert parsed.event_type == "message.received"
     assert parsed.data.phone_number == "6281234567890"
+
+
+def test_handler_verifies_and_parses_reaction_webhook() -> None:
+    reaction_payload = {
+        "id": "e4a92c11-7d5b-42b0-9f12-2d4f0a8b6c3e",
+        "event_type": "message.reaction",
+        "timestamp": "2026-12-26T11:59:00Z",
+        "organization_id": "0f1d6e38-d6bc-49be-9c39-1fcf2f946d7e",
+        "webhook_id": "a17d6351-d8f6-4cd8-ae0e-fce090afdb8f",
+        "data": {
+            "device_id": "16ae7359-d542-435d-ac7d-5d154857a7e8",
+            "whatsapp_account_id": "16ae7359-d542-435d-ac7d-5d154857a7e8",
+            "conversation_id": "2c8c9c7c-4a28-4d9f-8d8e-b83ca8012f1d",
+            "chat_jid": "6281234567890@s.whatsapp.net",
+            "chat_type": "individual",
+            "sender": "6281234567890",
+            "phone_number": "6281234567890",
+            "sender_lid": "251453205643418@lid",
+            "phone_resolved": True,
+            "target_message_id": "5c2d9f7b-41c8-4c5c-96f9-89a99322c4f8",
+            "target_whatsapp_message_id": "3EB0A1B2C3D4E5F6",
+            "target_direction": "outbound",
+            "reaction_message_id": "ACADC859B6C2B18D8246012A4B6294D3",
+            "emoji": "👍",
+            "action": "added",
+            "timestamp": "2026-12-26T11:59:00Z",
+        },
+    }
+    payload = _encode(reaction_payload)
+    handler = WebhookHandler(SECRET)
+    headers = {
+        SIGNATURE_HEADER: handler.generate_signature(payload),
+        EVENT_HEADER: "message.reaction",
+        EVENT_ID_HEADER: "2e0b76fe-f5b4-4e50-80cb-ec7cce2c8fd5",
+    }
+
+    parsed = handler.verify_and_parse(payload, headers)
+
+    assert isinstance(parsed, PublicReactionWebhook)
+    assert parsed.event_type == "message.reaction"
+    assert parsed.data.sender == "6281234567890"
+    assert parsed.data.emoji == "👍"
+    assert parsed.data.action == "added"
+    assert parsed.data.target_whatsapp_message_id == "3EB0A1B2C3D4E5F6"
 
 
 def test_handler_verifies_and_parses_device_webhook() -> None:
